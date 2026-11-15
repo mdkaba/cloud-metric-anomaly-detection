@@ -1,0 +1,11 @@
+{
+  "seed": 6314,
+  "n_estimators": 100,
+  "max_depth": [4, 8],
+  "min_samples_leaf": [1, 5],
+  "rolling_windows": [6, 12],
+  "false_episode_budgets": [0.1, 0.5, 1.0],
+  "minimum_threshold_quantile": 0.9,
+  "scale_floor_fraction": 0.01,
+  "selection_rule": "RF: minimum development MAE, ties prefer shallower trees then larger leaves. Rolling: window 12 fixed initial baseline; window 6 sensitivity. Threshold: closest false-episode rate at or below budget, ties fewer flagged readings then higher threshold."
+}

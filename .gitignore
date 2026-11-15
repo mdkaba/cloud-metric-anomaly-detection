@@ -4,3 +4,5 @@ data/raw/
 data/processed/
 *.pyc
 tmp/
+reports/development/predictions/
+reports/development_initial/predictions/

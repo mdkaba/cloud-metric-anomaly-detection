@@ -1,0 +1,80 @@
+{
+  "split": "development",
+  "test_performance_evaluated": false,
+  "config": {
+    "seed": 6314,
+    "n_estimators": 100,
+    "max_depth": [
+      4,
+      8
+    ],
+    "min_samples_leaf": [
+      1,
+      5
+    ],
+    "rolling_windows": [
+      6,
+      12
+    ],
+    "false_episode_budgets": [
+      0.1,
+      0.5,
+      1.0
+    ],
+    "minimum_threshold_quantile": 0.9,
+    "scale_floor_fraction": 0.01,
+    "calibration_version": "detection_first_v2",
+    "timing_rate_tolerance_per_day": 0.05,
+    "selection_rule": "RF unchanged: minimum development MAE. Rolling unchanged: 12 primary, 6 sensitivity. With development events: maximize windows detected under budget, ties fewer false episodes, fewer flagged readings, then higher threshold. Without events: closest false rate at or below budget, ties fewer flagged readings then higher threshold."
+  },
+  "inputs": {
+    "data\\processed\\ec2_cpu_utilization_24ae8d\\train.csv": "9184061332a0c133d03a80a1724cae54d10de1ccf24440d09f433a30f8e32ab4",
+    "data\\processed\\ec2_cpu_utilization_24ae8d\\development.csv": "ab06c4840b5b4a4ecae1251fddc673db8f82a3abbe72b58119f3994fdf1f5e55",
+    "data\\processed\\ec2_cpu_utilization_53ea38\\train.csv": "cc4d3fba2ece22f1edd9b38a00cfe64aec227dae79160b3693cfbf7f80a131f7",
+    "data\\processed\\ec2_cpu_utilization_53ea38\\development.csv": "60dbc7fe741a9756a6f6d1f6a662e6a715175b80f70da8b81946ac431a1373f4",
+    "data\\processed\\ec2_cpu_utilization_5f5533\\train.csv": "b9404399be61776fe871b5a1110434ca640d864ce47aa98c08f078b1caa01c39",
+    "data\\processed\\ec2_cpu_utilization_5f5533\\development.csv": "13727f23966741d7f5ed3063db8e87a81ae1d6557407037f051f343ac646cd49",
+    "data\\processed\\ec2_cpu_utilization_77c1ca\\train.csv": "05e5eb68e95706c52ef2d4155899e10f8e99c8b11a08c3078ed735ba094cd928",
+    "data\\processed\\ec2_cpu_utilization_77c1ca\\development.csv": "d90b8017a1b5b77b6720366fd2a340cd772a4e402b9ff946edbae445aed5093e",
+    "data\\processed\\ec2_cpu_utilization_825cc2\\train.csv": "3d63e046b68c79688932bc1dd3952567683d1d9bd9e37dd8e7ad6bf6514ae0e2",
+    "data\\processed\\ec2_cpu_utilization_825cc2\\development.csv": "b0a450b90fe81f5ffa34934360dad6df3b55ca9f9e54c4b0b6592b7811b34fee",
+    "data\\processed\\ec2_cpu_utilization_ac20cd\\train.csv": "c8a45bccbd8cfb0326e506971b70df6f5886aed16a465ea7ec92a6abb4423fa9",
+    "data\\processed\\ec2_cpu_utilization_ac20cd\\development.csv": "0b2df0f709d10bbb2643175ce37f0ea5b4bb486eff07be9c4e0587fff612d501",
+    "data\\processed\\ec2_cpu_utilization_c6585a\\train.csv": "b4a5cf13fd2025de753296987a7d05370836a5574c0eb1a4b1e2d72ff30bcc96",
+    "data\\processed\\ec2_cpu_utilization_c6585a\\development.csv": "6a1e15e44e7714e16e8d011c4a9cd97bc4563b0edeedf806e7d7cba8bf1378ff",
+    "data\\processed\\ec2_cpu_utilization_fe7f93\\train.csv": "ff029347a03c2ced206d29ed0da908ebce044d8a091a36177a0900ccb20d167a",
+    "data\\processed\\ec2_cpu_utilization_fe7f93\\development.csv": "eca82990c22e5bb6fd43d7c3ea98f864129071f37e43d680d04b4f9948061e17",
+    "data\\processed\\ec2_disk_write_bytes_1ef3de\\train.csv": "5127d7c84118ea4defdf5d015c2686acbf5a7bf9e53fb813db6543eca648e5ba",
+    "data\\processed\\ec2_disk_write_bytes_1ef3de\\development.csv": "223b6c0790bd2f67ba98ad3c6a65a90ac1fc90e655949e88ff4c2c3638673e35",
+    "data\\processed\\ec2_disk_write_bytes_c0d644\\train.csv": "fb63505f4c951836aa660d609d488a4f2cdd38b0d631a94481c714f809df6259",
+    "data\\processed\\ec2_disk_write_bytes_c0d644\\development.csv": "1f75d36b1d42e376894b1ebee38544aa0232a58c3cf8d8f0da7d1d232c7b6261",
+    "data\\processed\\ec2_network_in_257a54\\train.csv": "1b1eaec0a5390dbb41e9a9da4529184fbceadc69db761ab57ee728aee1348e53",
+    "data\\processed\\ec2_network_in_257a54\\development.csv": "ecc4e365ce561bd0dda36f70a99c6195d9b5b501e8a9bc04c8e97fc2b20b0a58",
+    "data\\processed\\ec2_network_in_5abac7\\train.csv": "9f20b928e48f2c62fc4b28342e9b6976a09053ffe9a0f072ad38dc40e2b3ba1e",
+    "data\\processed\\ec2_network_in_5abac7\\development.csv": "d8f221ef8ae6e18cec689eddd58324b5ca0354bc2739eb27c4cffcb3280e6c5b",
+    "data\\processed\\elb_request_count_8c0756\\train.csv": "8fe11082176ad1d639d945549c9008492639ca3c6e0a45a0a44631bb3cb40dd3",
+    "data\\processed\\elb_request_count_8c0756\\development.csv": "31d74c2dfdda6c5fb7a20b1ca510e5bd3916a37c6a4e0ca37e03f18a75c2dfba",
+    "data\\processed\\grok_asg_anomaly\\train.csv": "d5cebff11b22d2efc1093088512a6819c9ecb1501cb4053e1426689f7ae8d813",
+    "data\\processed\\grok_asg_anomaly\\development.csv": "d4a7cc8883ff45787a50a1209b30bee72830113df685e499f1e7eee671632035",
+    "data\\processed\\iio_us-east-1_i-a2eb1cd9_NetworkIn\\train.csv": "1efd07817240ae447e9f56d56b5a7eb81f087ae718d3b6508f7b439852c811be",
+    "data\\processed\\iio_us-east-1_i-a2eb1cd9_NetworkIn\\development.csv": "ed01b9a802999bbf921f6e6a62a0fffb93837cd94e232553e3ff175f3e28269a",
+    "data\\processed\\rds_cpu_utilization_cc0c53\\train.csv": "e8a3ac07134456a7e104be76ceeeb49efed1569a14ac959eb98203ddfc4788a7",
+    "data\\processed\\rds_cpu_utilization_cc0c53\\development.csv": "ff084ec2a2884fdde2097a9b68490d81b97fc5f917bb516aa44dfdbfa2c12f3c",
+    "data\\processed\\rds_cpu_utilization_e47b3b\\train.csv": "5071955ae742a3f193c1edbd9b45c8a9027a76d5abe66209711eeda7df9c24c8",
+    "data\\processed\\rds_cpu_utilization_e47b3b\\development.csv": "4f8c222d92eec7b2ed88ca64b55e8805bba167dc5d39d0a8fda4b164d4217f38",
+    "config\\preprocessing.json": "cc9eaacf38e682b4526c8f3360da7002e7d118591433363451b1e17e5a9d20fe",
+    "config\\data_manifest.json": "d8f0956dcdc338c7fa7f2d044989b2a29323d3ada37dcc9c052dd3651624d4f5",
+    "config\\development.json": "7a0319b9cd0b4e425e15bb85910635643d9ecfdb4c0b691c405067735bdb77c4",
+    "reports\\tables\\split_summary.csv": "7f7b2bd3c80bafa155790db33d72497d49cf8db59f84e20437e74432c78602ec",
+    "reports\\tables\\annotation_windows.csv": "5a5e76b071268a682d2bb1dea3946b5d3a54bf31aedc01b8a8225e2d7d8a198b",
+    "src\\models.py": "a82725f2c200f1fc9dba1b87fcb8b7c3052f191bd41826ea1f56254cd04d1b08",
+    "src\\evaluation.py": "a1a3ac00f98ef4ac519d515446f6ebc71d1b15da5fc88e098b8d9bef75f51882",
+    "src\\run_development.py": "8183371490ec02bd060ed79b81175876f3c2707c50d3a05705dda2a21de18736"
+  },
+  "python": "3.12.14",
+  "numpy": "2.5.4",
+  "sklearn": "1.9.1",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 165 Stepping 2, GenuineIntel",
+  "elapsed_seconds": 43.2362248999998
+}

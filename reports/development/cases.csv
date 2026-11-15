@@ -1,0 +1,4 @@
+case,series,start,end,description,figure
+all_detect,ec2_cpu_utilization_53ea38,2014-02-19T10:50:00,2014-02-20T03:30:00,"Rolling threshold (12), Persistence, Random Forest",case_all_detect.png
+disagreement,ec2_cpu_utilization_5f5533,2014-02-18T16:02:00,2014-02-19T08:42:00,"Persistence, Random Forest",case_disagreement.png
+false_alert,ec2_cpu_utilization_24ae8d,2014-02-18T21:50:00,2014-02-18T21:50:00,False episode from Rolling threshold (12),case_false_alert.png

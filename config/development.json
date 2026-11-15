@@ -1,0 +1,13 @@
+{
+  "seed": 6314,
+  "n_estimators": 100,
+  "max_depth": [4, 8],
+  "min_samples_leaf": [1, 5],
+  "rolling_windows": [6, 12],
+  "false_episode_budgets": [0.1, 0.5, 1.0],
+  "minimum_threshold_quantile": 0.9,
+  "scale_floor_fraction": 0.01,
+  "calibration_version": "detection_first_v2",
+  "timing_rate_tolerance_per_day": 0.05,
+  "selection_rule": "RF unchanged: minimum development MAE. Rolling unchanged: 12 primary, 6 sensitivity. With development events: maximize windows detected under budget, ties fewer false episodes, fewer flagged readings, then higher threshold. Without events: closest false rate at or below budget, ties fewer flagged readings then higher threshold."
+}

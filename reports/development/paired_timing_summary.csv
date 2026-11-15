@@ -1,0 +1,10 @@
+budget,method_a,method_b,common_windows,comparable_windows,excluded_rate_mismatch,comparable_series,macro_b_minus_a_minutes,median_b_minus_a_minutes
+0.1,rolling_12,persistence,5,5,0,5,-36.0,0.0
+0.1,rolling_12,random_forest,6,6,0,6,-33.333333333333336,0.0
+0.1,persistence,random_forest,7,7,0,7,-3.5714285714285716,0.0
+0.5,rolling_12,persistence,7,6,1,6,-134.16666666666666,0.0
+0.5,rolling_12,random_forest,7,6,1,6,-33.333333333333336,0.0
+0.5,persistence,random_forest,12,9,3,8,-3.4375,0.0
+1.0,rolling_12,persistence,9,6,3,6,-134.16666666666666,0.0
+1.0,rolling_12,random_forest,9,6,3,6,-33.333333333333336,0.0
+1.0,persistence,random_forest,13,9,4,8,-3.4375,0.0

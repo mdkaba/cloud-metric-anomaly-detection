@@ -14,12 +14,32 @@ Python 3.11 or newer; no external packages or AWS account needed:
 ```powershell
 python src/download_data.py
 python src/prepare_data.py
-python -m unittest discover -s tests -v
+python -m unittest discover -s tests -p test_preprocessing.py -v
 ```
 
 Run commands from this repository. The first command needs internet access on
 first use. It downloads the exact NAB revision in `config/data_manifest.json`
 and verifies SHA-256 checksums. Subsequent runs can use verified local files.
+
+## Run the development comparison
+
+Use Python 3.12 (the verified environment) and install the modelling dependencies:
+
+```powershell
+python -m venv .venv
+.venv/Scripts/python.exe -m pip install -r requirements.txt
+.venv/Scripts/python.exe -m unittest discover -s tests -v
+.venv/Scripts/python.exe src/run_development.py
+.venv/Scripts/python.exe src/plot_development.py
+.venv/Scripts/python.exe src/compare_development.py
+```
+
+For the exact package versions used in the recorded run, install
+`requirements-lock.txt` instead. The experiment loads only training and
+development feature files. It verifies frozen preprocessing checksums before
+running and has no test-evaluation option. The earlier annotation feasibility
+audit inspected test-window counts/locations; no test performance is evaluated.
+See `reports/evaluation_protocol.md` for the selection and scoring rules.
 
 ## Outputs
 
@@ -29,20 +49,26 @@ and verifies SHA-256 checksums. Subsequent runs can use verified local files.
 - `reports/tables/`: reproducible quality, event-count and split audits.
 - `reports/data_collection_and_preprocessing.md`: findings and preparation decisions.
 - `config/preprocessing.json`: frozen initial split and feature choices.
+- `reports/development/`: development results, selected settings, runtime and
+  input hashes, comparison plots and illustrative cases.
+- `reports/development/threshold_revision.md`: calibration revision and paired
+  timing on commonly detected windows at comparable false-alert rates.
+- `reports/development_initial/`: preserved first run and its source/configuration.
+- `reports/development/predictions/`: reproducible per-reading outputs, ignored
+  by Git; regenerate with the development command.
 
 `target` is the reading being forecast, never an input feature. Anomaly labels
-are kept separate. Use the lag/mean/std columns as predictors. Each series will
-have its own model; metrics with different units are not pooled.
+are kept separate. Use the lag/mean/std columns as predictors. Each series has its own model; metrics with different units are not pooled.
 
 ## Implementation
 
 Completed: dataset download and checksum verification, data-quality audit,
-duplicate handling, lag and rolling features, chronological splits, and
-preprocessing tests.
+duplicate handling, lag and rolling features, chronological splits, three
+alerting methods, shared episode scoring, development selection, plots and
+qualitative review. The progress report has been drafted.
 
-Remaining: implement the rolling-threshold, persistence and Random Forest
-methods; group and match alert episodes; select settings and thresholds on
-development data; and evaluate the frozen methods on the test periods.
+Remaining: finalize the progress report, freeze final settings and implement
+the separate final-test evaluation.
 
 ## Source and reuse
 
