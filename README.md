@@ -67,8 +67,10 @@ duplicate handling, lag and rolling features, chronological splits, three
 alerting methods, shared episode scoring, development selection, plots and
 qualitative review. The progress report has been drafted.
 
-Remaining: finalize the progress report, freeze final settings and implement
-the separate final-test evaluation.
+Completed final stage: frozen settings, development replay checks, held-out test
+evaluation, per-series results, paired timing and diagnostic plots.
+
+Remaining: final report, presentation and dashboard layout.
 
 ## Source and reuse
 
@@ -80,3 +82,96 @@ permission notice when redistributing source material.
 Reference: Ahmad, S., Lavin, A., Purdy, S., & Agha, Z. (2017).
 Unsupervised real-time anomaly detection for streaming data. Neurocomputing.
 https://doi.org/10.1016/j.neucom.2017.04.070
+
+## Optional experiment tracking
+
+The W&B exporter imports the saved development results without retraining models
+or opening test data. W&B is optional and is not needed to reproduce the analysis.
+
+Install the separate tracking dependency and validate the export:
+
+```powershell
+.venv/Scripts/python.exe -m pip install -r requirements-tracking.txt
+.venv/Scripts/python.exe src/export_wandb.py --dry-run
+.venv/Scripts/python.exe src/export_wandb.py --mode offline
+```
+
+For an online export, authenticate locally with W&B, then supply your workspace:
+
+```powershell
+.venv/Scripts/wandb.exe login
+.venv/Scripts/python.exe src/export_wandb.py --mode online --entity YOUR_WORKSPACE
+```
+
+Never commit API keys. Offline tracking files are ignored by Git.
+The export includes summary metrics, per-series results, forest candidates,
+paired timing, case figures and versioned evidence files. Source hashes identify
+the imported experiment; repeated exports create separate tracking runs.
+The tracking run duration is upload time, not model fitting time; use the original
+run manifest for experiment timing. Development results remain explicitly labelled
+as selected on development data. Final-test export will be added with the separate
+final evaluation pipeline after settings are frozen.
+
+
+## Final held-out evaluation
+
+The completed evaluation is in reports/final/final_results.md. Settings were
+frozen before test scoring. The test results were not used for tuning.
+
+```powershell
+.venv/Scripts/python.exe -m unittest discover -s tests -v
+.venv/Scripts/python.exe src/freeze_final.py
+.venv/Scripts/python.exe src/run_final.py
+.venv/Scripts/python.exe src/analyze_final.py
+```
+
+The freeze command validates an existing freeze rather than replacing it.
+The test runner refuses to overwrite reports/final, including an interrupted
+run. Reproducing the recorded evaluation requires a separate clean checkout
+with the recorded inputs, package versions and exact source files; preserve
+the committed results before running. The SHA-256 manifest checks exact bytes.
+Do not delete or overwrite the original result to experiment with test-driven
+changes. Analysis can be regenerated from the saved predictions without fitting
+models or selecting thresholds.
+
+### Final W&B runs
+
+The exporter reads saved results only. One run per method and development budget
+uses consistent metric names, with a common evaluation group. The rolling-six
+runs are tagged as sensitivity checks. Model settings and thresholds are stored
+per series; predictions and evidence are versioned artifacts. Run duration is
+upload time; metrics/training_fit_seconds and metrics/prediction_seconds come
+from the actual evaluation and are shared across budget runs.
+
+```powershell
+.venv/Scripts/python.exe src/export_final_wandb.py --dry-run
+.venv/Scripts/python.exe src/export_final_wandb.py --mode online
+.venv/Scripts/python.exe src/export_final_wandb.py --verify
+```
+
+Offline mode is the default. Online exports use stable run IDs and local upload
+receipts so interrupted exports can resume without creating new runs. Verification
+is separate because server indexing can lag behind successful uploads. Receipts
+and prediction CSVs are local-only; prediction artifacts retain NAB's license.
+Never run a new evaluation solely to retry an upload.
+
+Project: https://forge.coreweave.com/wandb/mdkaba-concordia-university/cloud-metric-anomaly-detection
+
+To reproduce the final results without touching the preserved original:
+
+```powershell
+.venv/Scripts/python.exe src/reproduce_final.py --output tmp/final-reproduction
+```
+
+This uses an isolated copy of the frozen inputs and checks that all non-runtime
+per-series metrics match. Git line-ending conversions are restored only when
+the reconstructed bytes exactly match the original frozen SHA-256; other
+content changes are rejected. It is a reproducibility check, not another independent
+test evaluation. Choose a new output directory for each documented reproduction.
+
+After generating the analysis, attach its figures and versioned files to the
+existing primary 0.5-budget W&B runs:
+
+```powershell
+.venv/Scripts/python.exe src/export_final_analysis.py
+```

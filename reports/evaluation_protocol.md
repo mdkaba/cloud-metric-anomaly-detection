@@ -105,3 +105,24 @@ Report the number of excluded pairs, comparable windows and series. Average
 paired differences within series first, then equally across series. Negative
 B-minus-A minutes means B alerted earlier. Do not infer actual incident lead time
 from these annotation-relative comparisons.
+
+## Completed final evaluation
+
+The final freeze is config/final_evaluation.json, created before the first test
+scoring on December 7, 2026 (Montreal time). It records all per-series thresholds,
+forest parameters, baseline floors, features, source/input hashes and package
+versions. Each selected forest was reconstructed on training data only and its
+development predictions checked before testing. The final runner never calls
+threshold calibration and refuses to overwrite its output directory.
+
+The preserved first test evaluation is reports/final. All three development
+budgets were applied unchanged. Test rates can exceed those budgets; the 10%
+development candidate constraint is not a cap applied to test readings. Alert
+occupancy is reported alongside episode counts to expose prolonged alarms.
+Paired timing uses the original 0.05/day rate tolerance and discloses exclusions.
+
+Post-evaluation case selection and distribution diagnostics are explanatory,
+not additional model selection. No parameters were changed after test results
+were observed. W&B exports operate on saved results; upload retries do not run
+evaluation. The original annotation-feasibility inspection of test-window
+locations/counts remains disclosed.

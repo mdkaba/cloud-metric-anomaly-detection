@@ -1,0 +1,5 @@
+case,series,start,end,selection,figure
+all_detect,ec2_cpu_utilization_5f5533,2014-02-24T10:17:00,2014-02-25T02:57:00,first series/window in sorted order,all_detect.png
+all_miss,ec2_cpu_utilization_fe7f93,2014-02-23T09:42:00,2014-02-23T20:52:00,first series/window in sorted order,all_miss.png
+highest_rf_false_rate,ec2_cpu_utilization_5f5533,2014-02-23T00:02:00,2014-02-28T14:22:00,largest Random Forest false_episodes_per_day at budget 0.5; entire test period,highest_rf_false_rate.png
+highest_rf_occupancy,rds_cpu_utilization_cc0c53,2014-02-23T00:05:00,2014-02-28T14:30:00,largest Random Forest alert_fraction at budget 0.5; entire test period,highest_rf_occupancy.png

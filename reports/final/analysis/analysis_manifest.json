@@ -1,0 +1,20 @@
+{
+  "audited_method_budget_rows": 204,
+  "shared_scoring_series": 17,
+  "random_forest_lower_mae_series": 7,
+  "total_series": 17,
+  "elapsed_seconds": 7.201428100001067,
+  "forest_fit_seconds": 5.01520320000418,
+  "case_selection": "First sorted window for all-detect/all-miss; maxima for RF failure diagnostics. Illustrative, not prevalence estimates.",
+  "outputs": {
+    "cases.csv": "2c813481cbb43e1a679c2d44e81546bf23cdaa6dd8f8627d5a460548c2b954b2",
+    "development_vs_test.csv": "a35ee79fe7ccfeba7dc858e4dbe9172596c32ed3da880fb4ab26f957017a47db",
+    "distribution_diagnostics.csv": "b6cd902d7cad7703c99e2b0e0bef02f8df527ed09029d8c4afa9136fe7208e6d",
+    "figures\\alert_occupancy.png": "8e90049f56e86937c329720f45b213dde83676d4faff64591aed497199ef4b77",
+    "figures\\all_detect.png": "908f757ee695a8d1967405f2bb99341bd77c0667a4b459832d8d7082c1da085a",
+    "figures\\all_miss.png": "412446c6ec74285f1f30303a52ce86653a091f44a8714b0aa5a16b454ead99f3",
+    "figures\\development_vs_test.png": "cc5c2176052abfc67e9e8175ca08cd06b0272eb8a216ca291be1eac23b9d7123",
+    "figures\\highest_rf_false_rate.png": "57b63e628d9c756734106ad93b85c5de759341aafc99ab26488bd65dc7db292a",
+    "figures\\highest_rf_occupancy.png": "3948de3723da17ebbac994a12340c6bd48477d96816ec9dd5039c9e7c33c211c"
+  }
+}

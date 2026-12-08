@@ -6,3 +6,11 @@ data/processed/
 tmp/
 reports/development/predictions/
 reports/development_initial/predictions/
+
+wandb/
+
+reports/final/predictions/
+
+reports/final/tracking/
+
+artifacts/

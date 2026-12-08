@@ -1,0 +1,85 @@
+{
+  "verified_utc": "2026-12-08T02:14:10.064460+00:00",
+  "evaluation_id": "final-c5632ff5b3c0",
+  "runs": [
+    {
+      "run_id": "8c8f0d0382a57560",
+      "method": "persistence",
+      "budget": 0.1,
+      "verified_table_rows": 17
+    },
+    {
+      "run_id": "e5bae318d9f531c2",
+      "method": "persistence",
+      "budget": 0.5,
+      "verified_table_rows": 17
+    },
+    {
+      "run_id": "ecfe69baf2b8671f",
+      "method": "persistence",
+      "budget": 1.0,
+      "verified_table_rows": 17
+    },
+    {
+      "run_id": "f2d48c33f8bbe25f",
+      "method": "random_forest",
+      "budget": 0.1,
+      "verified_table_rows": 17
+    },
+    {
+      "run_id": "6c72e17ae3be52e4",
+      "method": "random_forest",
+      "budget": 0.5,
+      "verified_table_rows": 17
+    },
+    {
+      "run_id": "ccfbf49bcc999bae",
+      "method": "random_forest",
+      "budget": 1.0,
+      "verified_table_rows": 17
+    },
+    {
+      "run_id": "7ae7fa90407aadca",
+      "method": "rolling_12",
+      "budget": 0.1,
+      "verified_table_rows": 17
+    },
+    {
+      "run_id": "91c9bd85b642c63b",
+      "method": "rolling_12",
+      "budget": 0.5,
+      "verified_table_rows": 17
+    },
+    {
+      "run_id": "a0d8d1225ad5cddd",
+      "method": "rolling_12",
+      "budget": 1.0,
+      "verified_table_rows": 17
+    },
+    {
+      "run_id": "0c3a5d1503741dba",
+      "method": "rolling_6",
+      "budget": 0.1,
+      "verified_table_rows": 17
+    },
+    {
+      "run_id": "6a46019fe096ac3a",
+      "method": "rolling_6",
+      "budget": 0.5,
+      "verified_table_rows": 17
+    },
+    {
+      "run_id": "e3a55e294a9da1a9",
+      "method": "rolling_6",
+      "budget": 1.0,
+      "verified_table_rows": 17
+    }
+  ],
+  "prediction_files": {
+    "rolling_12": 17,
+    "persistence": 17,
+    "random_forest": 17,
+    "rolling_6": 17
+  },
+  "analysis_figures": 6
+}
