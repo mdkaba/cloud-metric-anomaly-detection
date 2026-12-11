@@ -1,6 +1,6 @@
 # Evaluating Forecast-Based Alerts for Cloud Infrastructure Monitoring
 
-Individual COEN 6314 project by Mamadou Kaba. Compare rolling statistical
+Individual project by Mamadou Kaba. Compare rolling statistical
 thresholds, persistence forecasts and Random Forest forecasts on AWS monitoring
 time series from the Numenta Anomaly Benchmark (NAB).
 
